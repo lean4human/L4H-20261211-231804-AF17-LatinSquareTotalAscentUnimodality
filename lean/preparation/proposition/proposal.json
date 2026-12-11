@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An order-$n$ Latin square is an $n\\times n$ array $L$ with entries from $\\{1,\\ldots,n\\}$, with each symbol appearing exactly once in each row and each column.",
+      "id": "latin-square",
+      "lean_fragment": "        (Finset.univ.filter (fun square : Fin n → Fin n → Fin n =>\n          (∀ row : Fin n, Function.Bijective (square row)) ∧\n          (∀ col : Fin n, Function.Bijective (fun row : Fin n => square row col)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An ascent in column $c$ is a pair of consecutive rows $i$ and $i+1$ such that $L(i,c)<L(i+1,c)$, where $1\\le i<n$.",
+      "id": "column-ascent",
+      "lean_fragment": "          (Finset.univ.filter (fun row : Fin n =>\n            if nextRow : row.val + 1 < n then\n              square row col < square ⟨row.val + 1, nextRow⟩ col\n            else False)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Sigma(L)$ be the total number of these ascents across all columns.",
+      "id": "total-ascents",
+      "lean_fragment": "      let totalAscents (square : Fin n → Fin n → Fin n) : ℕ :=\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun col =>\n          (Finset.univ.filter (fun row : Fin n =>\n            if nextRow : row.val + 1 < n then\n              square row col < square ⟨row.val + 1, nextRow⟩ col\n            else False)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m$, let $T_n(m)$ count all order-$n$ Latin squares $L$ satisfying $\\Sigma(L)=m$.",
+      "id": "distribution-count",
+      "lean_fragment": "      let counts (m : ℕ) : ℕ :=\n        (Finset.univ.filter (fun square : Fin n → Fin n → Fin n =>\n          (∀ row : Fin n, Function.Bijective (square row)) ∧\n          (∀ col : Fin n, Function.Bijective (fun row : Fin n => square row col)) ∧\n          totalAscents square = m)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 3$, is the sequence\n$$\\bigl(T_n(m)\\bigr)_{n+1\\le m\\le (n-1)^2-2}$$\nunimodal when its terms are ordered by increasing integer $m$?",
+      "id": "order-and-interval",
+      "lean_fragment": "    ∀ n : ℕ, 3 ≤ n →\n      let first := n + 1\n      let last := (n - 1) ^ 2 - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonempty sequence is unimodal if it is weakly increasing up to some index and weakly decreasing thereafter.",
+      "id": "weak-unimodality",
+      "lean_fragment": "        ∃ peak : ℕ, first ≤ peak ∧ peak ≤ last ∧\n          (∀ m : ℕ, first ≤ m → m < peak → counts m ≤ counts (m + 1)) ∧\n          (∀ m : ℕ, peak ≤ m → m < last → counts (m + 1) ≤ counts m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval for $n=3$ is empty, and the empty sequence is taken to be unimodal.",
+      "id": "empty-interval",
+      "lean_fragment": "      last < first ∨\n        ∃ peak : ℕ, first ≤ peak ∧ peak ≤ last ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b08a9dd236ce59cb9555413985efcbbce2283681",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the question about the shape of the distribution precise by counting all Latin squares at each interior total and asking whether the counts rise weakly to a peak and then fall weakly.",
+      "credit": "Madjid Mirzavaziri and Daniel Yaqubi proposed the conjecture and reported small order data in the first version of Latin Eulerian Numbers.",
+      "motivation": "The authors ask how the number of Latin squares changes as the total number of ascents across their columns increases. This question arose from small examples and relates to their study of the distribution of ascent totals.",
+      "statement": "For every integer $n\\ge 3$, is the sequence\n$$\\bigl(T_n(m)\\bigr)_{n+1\\le m\\le (n-1)^2-2}$$\nunimodal when its terms are ordered by increasing integer $m$? A nonempty sequence is unimodal if it is weakly increasing up to some index and weakly decreasing thereafter. The interval for $n=3$ is empty, and the empty sequence is taken to be unimodal.",
+      "title": "Mirzavaziri and Yaqubi’s conjecture on unimodality of Latin square ascent counts"
+    },
+    "zh": {
+      "contribution": "目标对每个阶数统计具有区间内各个总列上升数的全部拉丁方，询问这些计数是否先弱递增至某个峰位，再弱递减。",
+      "credit": "Madjid Mirzavaziri 与 Daniel Yaqubi 在《Latin Eulerian Numbers》第一版中提出了猜想，并报告了小阶数据。",
+      "motivation": "作者希望了解总列上升数逐步增大时，具有各个总数的拉丁方数量如何变化。小阶数据启发了关于这段计数分布形状的猜想。",
+      "statement": "对每个整数 $n\\ge 3$，将数列\n$$\\bigl(T_n(m)\\bigr)_{n+1\\le m\\le (n-1)^2-2}$$\n按整数 $m$ 递增排列，所得数列是否单峰？非空数列若到某个下标为止弱递增、从该下标起弱递减，就称为单峰。当 $n=3$ 时，下标区间为空，约定空数列为单峰。",
+      "title": "Mirzavaziri 与 Yaqubi 关于拉丁方总列上升数分布单峰性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231804-AF17-LatinSquareTotalAscentUnimodality",
+  "review_scope": {
+    "boundary_cases": "For the first allowed order, three, the lower endpoint is four and the upper endpoint is two. At order four the endpoints are five and seven. The empty case and peaks at an endpoint are represented directly.",
+    "correspondence": {
+      "conclusion": "The full sequence of counts on the specified closed interval is weakly increasing up to some peak and weakly decreasing thereafter, with the empty sequence admitted.",
+      "correspondence": "Adding one to the finite indices and symbols gives the paper’s labeling with the same order. Finite filtering reproduces the paper’s exact counts. The two adjacent inequalities give weak monotonicity on each side of the peak.",
+      "definitions": "Definitions Two dot One through Two dot Three give the squares and column ascents. Definition Four dot One gives the total and counts every square with the specified total.",
+      "hypotheses": "The order is any integer at least three. Each counted square has every symbol once per row and column, and each adjacent comparison uses the same column.",
+      "reviewer": "site-review-G6tu3vWkqwnBok0DD34bjG9LcWHIjjLNTfON48tpU38",
+      "scope": "The target records the second independent question in the authors’ Remark Four dot Sixteen. The separate question about attaining multiples of the order has its own formal result and topic.",
+      "source_statement": "Page ten states the unimodality assertion in Conjecture Four dot Fifteen. Page eleven explicitly identifies it as the second outstanding item in Remark Four dot Sixteen."
+    },
+    "dependencies": "The target imports Mathlib for finite types, bijectivity, finite sums, cardinalities, and natural-number comparisons. The paper’s definitions and question determine the statement.",
+    "domains": "The paper’s orders and totals used in the sequence are positive integers. The natural-number order and indices therefore cover the same range. The count includes every labeled Latin square.",
+    "nonvacuity": "All orders from four onward have at least three indices in the range. The row and column conditions also admit actual Latin squares, and small-order counts in the paper demonstrate variation in the statistic.",
+    "preparer": "site-publication-b08a9dd236ce59cb9555413985efcbbce2283681",
+    "reviewer": "site-review-G6tu3vWkqwnBok0DD34bjG9LcWHIjjLNTfON48tpU38",
+    "source_sha256": "3032c3032100ac4ac89d7c3ca7780cfade322ba84e0cc805c779b985cf096297",
+    "target_digest": "e6ced7de8665b40513a1cc2a591dcbb8ab6709420f10daeda0b214c9aa6f3807"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madjid Mirzavaziri",
+      "Daniel Yaqubi"
+    ],
+    "locator": "Page ten, the unimodality assertion in Conjecture Four dot Fifteen, and page eleven, the second item of Remark Four dot Sixteen. Page two gives Definitions Two dot One through Two dot Three, and page five gives Definition Four dot One.",
+    "path": "README.md",
+    "prior_credit": "Madjid Mirzavaziri and Daniel Yaqubi proposed the unimodality conjecture and reported small order data in Latin Eulerian Numbers.",
+    "revision": "b08a9dd236ce59cb9555413985efcbbce2283681",
+    "sha256": "3032c3032100ac4ac89d7c3ca7780cfade322ba84e0cc805c779b985cf096297"
+  },
+  "source_digest": "3032c3032100ac4ac89d7c3ca7780cfade322ba84e0cc805c779b985cf096297",
+  "sources": {
+    "README.md": {
+      "sha256": "3032c3032100ac4ac89d7c3ca7780cfade322ba84e0cc805c779b985cf096297"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n : ℕ, 3 ≤ n →\n      let first := n + 1\n      let last := (n - 1) ^ 2 - 2\n      let totalAscents (square : Fin n → Fin n → Fin n) : ℕ :=\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun col =>\n          (Finset.univ.filter (fun row : Fin n =>\n            if nextRow : row.val + 1 < n then\n              square row col < square ⟨row.val + 1, nextRow⟩ col\n            else False)).card)\n      let counts (m : ℕ) : ℕ :=\n        (Finset.univ.filter (fun square : Fin n → Fin n → Fin n =>\n          (∀ row : Fin n, Function.Bijective (square row)) ∧\n          (∀ col : Fin n, Function.Bijective (fun row : Fin n => square row col)) ∧\n          totalAscents square = m)).card\n      last < first ∨\n        ∃ peak : ℕ, first ≤ peak ∧ peak ≤ last ∧\n          (∀ m : ℕ, first ≤ m → m < peak → counts m ≤ counts (m + 1)) ∧\n          (∀ m : ℕ, peak ≤ m → m < last → counts (m + 1) ≤ counts m)\n",
+    "state": "preparing",
+    "target_digest": "e6ced7de8665b40513a1cc2a591dcbb8ab6709420f10daeda0b214c9aa6f3807"
+  },
+  "target_id": "proposition"
+}
