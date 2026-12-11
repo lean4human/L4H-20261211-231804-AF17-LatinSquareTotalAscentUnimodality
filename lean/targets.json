@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-231804-AF17-LatinSquareTotalAscentUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, is the sequence\n$$\\bigl(T_n(m)\\bigr)_{n+1\\le m\\le (n-1)^2-2}$$\nunimodal when its terms are ordered by increasing integer $m$? A nonempty sequence is unimodal if it is weakly increasing up to some index and weakly decreasing thereafter. The interval for $n=3$ is empty, and the empty sequence is taken to be unimodal.",
+          "title": "Mirzavaziri and Yaqubi’s conjecture on unimodality of Latin square ascent counts",
+          "value": "For every integer order of at least three, count all Latin squares at each integer total of column ascents from one more than the order through two less than the square of one less than the order. The conjecture asserts that these counts, in order of increasing ascent total, are weakly increasing to some index and weakly decreasing thereafter. The empty sequence is taken to be unimodal."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，将数列\n$$\\bigl(T_n(m)\\bigr)_{n+1\\le m\\le (n-1)^2-2}$$\n按整数 $m$ 递增排列，所得数列是否单峰？非空数列若到某个下标为止弱递增、从该下标起弱递减，就称为单峰。当 $n=3$ 时，下标区间为空，约定空数列为单峰。",
+          "title": "Mirzavaziri 与 Yaqubi 关于拉丁方总列上升数分布单峰性的猜想",
+          "value": "对每个至少为三的整数阶数，逐一统计具有各个总列上升数的全部拉丁方。总列上升数的下界是阶数加一，上界是阶数减一后的平方再减二。猜想断言，按总列上升数递增排列的计数先弱递增再弱递减，且空数列约定为单峰。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madjid Mirzavaziri",
+          "Daniel Yaqubi"
+        ],
+        "locator": "Page ten, the unimodality assertion in Conjecture Four dot Fifteen, and page eleven, the second item of Remark Four dot Sixteen. Page two gives Definitions Two dot One through Two dot Three, and page five gives Definition Four dot One.",
+        "path": "README.md",
+        "prior_credit": "Madjid Mirzavaziri and Daniel Yaqubi proposed the unimodality conjecture and reported small order data in Latin Eulerian Numbers.",
+        "revision": "b08a9dd236ce59cb9555413985efcbbce2283681",
+        "sha256": "3032c3032100ac4ac89d7c3ca7780cfade322ba84e0cc805c779b985cf096297"
+      },
+      "state": "preparing",
+      "target_digest": "e6ced7de8665b40513a1cc2a591dcbb8ab6709420f10daeda0b214c9aa6f3807"
+    }
+  }
 }
