@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For order three the Latin-square definition still applies even though the sequence required by the conjecture has an empty index interval.",
+      "clause": "latin-square",
+      "conclusion": "The filter selects the same labeled Latin squares as Definition Two dot Two before imposing the specified total ascent count.",
+      "definitions": "A function from the finite ordered index set to itself is bijective exactly when each symbol occurs once. Adding one to each index and entry recovers the one-based square.",
+      "dependencies": "Mathlib provides the finite index type, finite enumeration of functions, and bijectivity used to express the definition.",
+      "hypotheses": "The array type assigns an in-range symbol to every cell. Both the row and column conditions are required by the filter.",
+      "nonvacuity": "Every order in the target admits a cyclic Latin square. The filter has a concrete admissible underlying class of matrices.",
+      "quantifiers": "The row condition quantifies over every row and the column condition quantifies over every column of each candidate array.",
+      "scope_and_credit": "The square definition comes from Mirzavaziri and Yaqubi, page two, Definition Two dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row has no successor in the square, so it contributes zero. The first row is eligible for every order considered.",
+      "clause": "column-ascent",
+      "conclusion": "The cardinality counts exactly one event for each eligible row pair whose earlier entry is strictly smaller in the same column.",
+      "definitions": "A column ascent is a strict increase between consecutive entries read from top to bottom. The ordered finite symbols preserve the paper’s strict comparison.",
+      "dependencies": "The expression uses the standard order on finite indices and a finite-set filter with cardinality from Mathlib.",
+      "hypotheses": "The condition that the successor index is below the order is the zero-based form of the upper row bound in the frozen prose.",
+      "nonvacuity": "For example, the first column of the cyclic Latin square has strictly increasing consecutive entries and contributes an ascent at each eligible row.",
+      "quantifiers": "For each column the filter visits every row index once. The successor condition restricts comparisons to starting rows with a following row.",
+      "scope_and_credit": "Mirzavaziri and Yaqubi give the ascending comparison and top-to-bottom column order in Definitions Two dot One and Two dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor guard excludes comparisons past the bottom in every column, including in the least order allowed by the conjecture.",
+      "clause": "total-ascents",
+      "conclusion": "Every upward comparison in value from one row to the next contributes to the total once, in the summand for its column.",
+      "definitions": "The total is the sum of column ascent counts, as defined by the authors on page five.",
+      "dependencies": "The sum uses the column-ascent filter in the frozen target and Mathlib’s finite sum and cardinality operations.",
+      "hypotheses": "When used by the count of squares, this total is evaluated on arrays satisfying both Latin conditions.",
+      "nonvacuity": "The paper reports several attained totals for orders four and five, so the statistic can distinguish squares of the same order.",
+      "quantifiers": "The finite sum includes every column of a fixed square once. Each column contributes its own count of eligible ascending row pairs.",
+      "scope_and_credit": "Mirzavaziri and Yaqubi define this total in Definition Four dot One, following their column-ascent definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A total with no witnesses gives an empty filter and count zero. Negative integers lie outside the interval under review.",
+      "clause": "distribution-count",
+      "conclusion": "Each sequence entry is the complete integer-valued count at that index. Every total in the prescribed interval has an entry.",
+      "definitions": "The value at an index is the cardinality of the labeled Latin squares whose total of column ascents equals that index.",
+      "dependencies": "The finite enumeration of functions and cardinality of a filtered finite set are provided by Mathlib.",
+      "hypotheses": "A candidate contributes when all rows and columns are bijective and its total equals the specified index.",
+      "nonvacuity": "The cyclic square gives an example with a nonzero count at its total, and the source gives positive counts at interior indices for small orders.",
+      "quantifiers": "At each relevant total the filter quantifies through the finite enumeration of all arrays of the fixed order and counts each qualifying array.",
+      "scope_and_credit": "This is the final counting expression in Definition Four dot One. The authors count squares with their row, column, and symbol labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three the lower endpoint is four and the upper is two. At order four the endpoints are five and seven.",
+      "clause": "order-and-interval",
+      "conclusion": "The intervals used by the adjacent inequalities are the precise ones defining the sequence in Conjecture Four dot Fifteen.",
+      "definitions": "For each order the index range runs from one more than the order through two less than the square of one less than the order, with both ends included.",
+      "dependencies": "The endpoint expressions use natural-number arithmetic. The lower order bound lets the same endpoints be read in the integers.",
+      "hypotheses": "The order lower bound makes both natural subtractions agree with the corresponding integer subtractions and makes the lower index positive.",
+      "nonvacuity": "The order-four interval already has three entries and requires comparisons between consecutive indices.",
+      "quantifiers": "Every natural order at least three is considered. The allowed integer orders in the paper all correspond to such natural orders.",
+      "scope_and_credit": "The order quantifier and endpoints come from Conjecture Four dot Fifteen. Remark Four dot Sixteen repeats them for item two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoint peaks are allowed, with the corresponding side containing no comparisons. A flat portion can contain more than one admissible peak.",
+      "clause": "weak-unimodality",
+      "conclusion": "Each count is at most its successor up to the peak, and each successor is at most its preceding count from the peak onward. Transitivity gives the same orders for any two indices on one side.",
+      "definitions": "Weak increase and weak decrease mean that consecutive counts can be equal. The inequalities are reversed after the shared peak.",
+      "dependencies": "The argument uses the finite interval of natural numbers and the transitive weak order on counts.",
+      "hypotheses": "The peak belongs to the closed integer interval. The strict bounds on the starting index keep its successor within the appropriate side of the interval.",
+      "nonvacuity": "For order four, any peak choice still leaves two consecutive comparisons across the three entries, so the peak condition constrains the counts.",
+      "quantifiers": "The peak is existential for each order with a nonempty range. The two implications then quantify over every eligible starting index on their respective sides.",
+      "scope_and_credit": "The authors’ second outstanding question is this single-peaked shape of the full count sequence. Their first question asks for existence of squares at specified totals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three the endpoints are four and two. At order four the upper endpoint seven exceeds the lower endpoint five, and the interval remains nonempty at higher orders.",
+      "clause": "empty-interval",
+      "conclusion": "An empty sequence satisfies the frozen convention. For a nonempty index interval the target requires an in-range peak with both weak monotonicity conditions.",
+      "definitions": "The upper endpoint below the lower endpoint means there is no index in the closed interval.",
+      "dependencies": "The empty alternative follows from the stated endpoint arithmetic and the convention recorded in the frozen manuscript.",
+      "hypotheses": "With order three, the endpoint calculation makes the empty alternative true before any peak is required.",
+      "nonvacuity": "The empty case only covers the order with reversed endpoints. The later orders require actual conditions on the counts.",
+      "quantifiers": "The empty-interval alternative is evaluated for each order under the same universal order quantifier.",
+      "scope_and_credit": "The paper includes order three in Conjecture Four dot Fifteen. The frozen manuscript makes the empty-sequence convention explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f507e0a5a1a48567a38eac911388811e7727341d338cf5a479df902972c61015",
+  "repository": "lean4human/L4H-20261211-231804-AF17-LatinSquareTotalAscentUnimodality",
+  "reviewer_operation": "site-review-G6tu3vWkqwnBok0DD34bjG9LcWHIjjLNTfON48tpU38",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The unimodality sentence of Conjecture Four dot Fifteen and the separately stated second item of Remark Four dot Sixteen fix the entire requested subquestion. The clause mapping covers the order quantifier, every allowed index, the full class of Latin squares, strict adjacent ascents within columns, total counts, the two weak monotonicity conditions, and the empty first interval. The identification of the finite symbols preserves their order, and each interval endpoint agrees with the paper under the stated lower bound on the order. The interior multiple existence result addresses the first item of the remark and is recorded under its own topic.",
+  "source_digest": "3032c3032100ac4ac89d7c3ca7780cfade322ba84e0cc805c779b985cf096297",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "对每个至少为三的整数阶数，逐一统计具有各个总列上升数的全部拉丁方。总列上升数的下界是阶数加一，上界是阶数减一后的平方再减二。猜想断言，按总列上升数递增排列的计数先弱递增再弱递减，且空数列约定为单峰。"
         }
       },
+      "review": {
+        "boundary_cases": "For the first allowed order, three, the lower endpoint is four and the upper endpoint is two. At order four the endpoints are five and seven. The empty case and peaks at an endpoint are represented directly.",
+        "correspondence": {
+          "conclusion": "The full sequence of counts on the specified closed interval is weakly increasing up to some peak and weakly decreasing thereafter, with the empty sequence admitted.",
+          "correspondence": "Adding one to the finite indices and symbols gives the paper’s labeling with the same order. Finite filtering reproduces the paper’s exact counts. The two adjacent inequalities give weak monotonicity on each side of the peak.",
+          "definitions": "Definitions Two dot One through Two dot Three give the squares and column ascents. Definition Four dot One gives the total and counts every square with the specified total.",
+          "hypotheses": "The order is any integer at least three. Each counted square has every symbol once per row and column, and each adjacent comparison uses the same column.",
+          "reviewer": "site-review-G6tu3vWkqwnBok0DD34bjG9LcWHIjjLNTfON48tpU38",
+          "scope": "The target records the second independent question in the authors’ Remark Four dot Sixteen. The separate question about attaining multiples of the order has its own formal result and topic.",
+          "source_statement": "Page ten states the unimodality assertion in Conjecture Four dot Fifteen. Page eleven explicitly identifies it as the second outstanding item in Remark Four dot Sixteen."
+        },
+        "dependencies": "The target imports Mathlib for finite types, bijectivity, finite sums, cardinalities, and natural-number comparisons. The paper’s definitions and question determine the statement.",
+        "domains": "The paper’s orders and totals used in the sequence are positive integers. The natural-number order and indices therefore cover the same range. The count includes every labeled Latin square.",
+        "evidence": {
+          "audit_sha256": "525b58d66107c7321e3b2fa1dfdcc1776df446d84bfa67ba5e06e990b424197a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f507e0a5a1a48567a38eac911388811e7727341d338cf5a479df902972c61015"
+        },
+        "nonvacuity": "All orders from four onward have at least three indices in the range. The row and column conditions also admit actual Latin squares, and small-order counts in the paper demonstrate variation in the statistic.",
+        "preparer": "site-publication-b08a9dd236ce59cb9555413985efcbbce2283681",
+        "reviewer": "site-review-G6tu3vWkqwnBok0DD34bjG9LcWHIjjLNTfON48tpU38",
+        "source_sha256": "3032c3032100ac4ac89d7c3ca7780cfade322ba84e0cc805c779b985cf096297",
+        "target_digest": "e6ced7de8665b40513a1cc2a591dcbb8ab6709420f10daeda0b214c9aa6f3807"
+      },
       "source": {
         "authors": [
           "Madjid Mirzavaziri",
@@ -35,7 +59,7 @@
         "revision": "b08a9dd236ce59cb9555413985efcbbce2283681",
         "sha256": "3032c3032100ac4ac89d7c3ca7780cfade322ba84e0cc805c779b985cf096297"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6ced7de8665b40513a1cc2a591dcbb8ab6709420f10daeda0b214c9aa6f3807"
     }
   }
